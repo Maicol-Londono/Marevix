@@ -1,0 +1,70 @@
+// Esquema Prisma MINIMO de la etapa 1 (modelos de lectura/escritura que usan las pruebas).
+// La fuente de verdad del esquema es SQL: packages/db/migrations/*.sql (RLS, FORCE, disparadores,
+// privilegios y vistas NO se modelan aqui). Prisma solo transporta consultas dentro de una transaccion.
+// `prisma db pull` no pudo ejecutarse en el entorno de la etapa 1 (descarga de motor bloqueada por la
+// lista de hosts permitidos); el resto de modelos se agregara por introspeccion o a mano en etapas siguientes.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated"
+}
+
+datasource db {
+  provider = "postgresql"
+  schemas  = ["public"]
+}
+
+enum RecordStatus {
+  ACTIVE
+  INACTIVE
+
+  @@map("record_status")
+  @@schema("public")
+}
+
+enum CampaignStatus {
+  DRAFT
+  ACTIVE
+  CLOSED
+
+  @@map("campaign_status")
+  @@schema("public")
+}
+
+model Client {
+  id        String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug      String
+  tradeName String       @map("trade_name")
+  legalName String       @map("legal_name")
+  status    RecordStatus @default(ACTIVE)
+  timezone  String       @default("America/Bogota")
+  createdAt DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime     @default(now()) @map("updated_at") @db.Timestamptz(6)
+
+  @@map("clients")
+  @@schema("public")
+}
+
+model Campaign {
+  id        String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  clientId  String         @map("client_id") @db.Uuid
+  name      String
+  objective String?
+  status    CampaignStatus @default(DRAFT)
+  createdAt DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime       @default(now()) @map("updated_at") @db.Timestamptz(6)
+
+  @@map("campaigns")
+  @@schema("public")
+}
+
+model ContentBatch {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  clientId   String   @map("client_id") @db.Uuid
+  campaignId String   @map("campaign_id") @db.Uuid
+  weekStart  DateTime @map("week_start") @db.Date
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("content_batches")
+  @@schema("public")
+}

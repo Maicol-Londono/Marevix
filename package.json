@@ -1,0 +1,19 @@
+{
+  "name": "marevix",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Marevix: plataforma multiempresa de gestion y aprobacion de contenido de redes generado con IA",
+  "engines": { "node": ">=22" },
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "db:bootstrap": "npm run bootstrap -w @marevix/db",
+    "db:migrate": "npm run migrate -w @marevix/db",
+    "db:pull": "npm run pull -w @marevix/db",
+    "db:generate": "npm run generate -w @marevix/db",
+    "test:db": "npm run test -w @marevix/db"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

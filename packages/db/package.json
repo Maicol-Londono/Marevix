@@ -1,0 +1,27 @@
+{
+  "name": "@marevix/db",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "bootstrap": "tsx scripts/bootstrap.ts",
+    "migrate": "tsx scripts/migrate.ts",
+    "pull": "prisma db pull --config prisma.config.ts && prisma generate --config prisma.config.ts",
+    "generate": "prisma generate --config prisma.config.ts",
+    "test": "npm run test:schema && npm run test:prisma",
+    "test:schema": "tsx tests/schema_60.mjs",
+    "test:prisma": "tsx --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.13.14",
+    "@types/pg": "8.20.0",
+    "prisma": "7.10.1",
+    "tsx": "4.23.15"
+  }
+}

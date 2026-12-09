@@ -1,0 +1,62 @@
+OK    I01  lote: week_start debe ser lunes
+OK    I02  lote: un solo lote por campana y semana
+OK    I03  pieza diaria: fecha fuera de la semana del lote falla
+OK    I04  pieza diaria: una sola por dia y lote
+OK    I05  adaptacion: una por pieza y canal
+OK    I06  adaptacion con client_id distinto al de su pieza falla (FK compuesta)
+OK    I07  adaptacion con lote distinto al de su pieza falla
+OK    I08  version con client_id distinto al de su adaptacion falla
+OK    I09  current_version_id de OTRA adaptacion falla
+OK    I10  version: autor USER exige created_by
+OK    I11  solicitud ITEM sin version falla (con disparador y solo con CHECK)
+OK    I12  AJUSTE 2: solicitud ITEM con version de OTRA adaptacion falla en ambas capas
+OK    I13  AJUSTE 2: solicitud ITEM con version de OTRO cliente falla en ambas capas
+OK    I14  AJUSTE 2: solicitud ITEM sobre version NO vigente falla
+OK    I15  AJUSTE 2: solicitud ITEM sobre version vigente funciona y queda atada a ella
+OK    I16  solicitud ITEM con lote distinto al de la adaptacion falla
+OK    I17  solicitud BATCH con campos de ITEM falla; ITEM sin ellos falla
+OK    I18  solicitud con observaciones en blanco falla
+OK    I19  lote: objetivos solo para solicitudes BATCH, de ese lote y version vigente
+OK    I20  membresia con rol de PLATAFORMA falla; asignacion de plataforma con rol de CLIENTE falla
+OK    I21  maquina de estados: nace PENDING; saltos invalidos fallan
+OK    I22  APPROVED exige aprobacion de la version actual
+OK    I23  CHANGES_REQUESTED exige solicitud abierta sobre la version actual
+OK    I24  D10: el autor de la version no puede aprobarla
+OK    I25  aprobar una version que no es la actual falla
+OK    I26  no se aprueba fuera de estados de revision
+OK    I27  correccion: POST_CORRECTION_REVIEW exige version nueva
+OK    I28  una aprobacion no se traslada: version nueva sobre APPROVED exige salir de APPROVED
+OK    I29  versiones, aprobaciones y auditoria son inmutables (aun para el dueno)
+OK    I30  AJUSTE 4: APPROVED y PUBLISHED son hechos distintos; el estado de revision no tiene PUBLISHED
+OK    I31  AJUSTE 4: no se publica sin aprobacion ni una version distinta de la aprobada (dos capas)
+OK    I32  no se publica una version aprobada que ya fue reemplazada
+OK    I33  con publicacion activa, la version aprobada no vuelve a CHANGES_REQUESTED; sin ella, si
+OK    I34  solicitud resuelta exige fecha de resolucion
+OK    I35  estado del lote se deriva de las adaptaciones
+OK    A01  roles de la aplicacion: ninguno superusuario ni BYPASSRLS
+OK    A02  AJUSTE 1: toda tabla con client_id tiene RLS activa, FORCE y politicas de SELECT e INSERT
+OK    A03  AJUSTE 1: ninguna tabla nueva queda fuera del inventario (lista cerrada de tablas sin client_id)
+OK    A04  sin contexto de empresa, la app no ve ninguna fila de contenido (falla cerrada)
+OK    A05  con empresa A: ve exactamente las filas de A y ninguna de B, en todas las tablas
+OK    A06  AJUSTE 1 (escritura): INSERT con client_id de otra empresa es rechazado por RLS
+OK    A07  AJUSTE 1 (escritura): UPDATE sobre filas de B no afecta nada; mover una fila propia a B falla
+OK    A08  AJUSTE 1 (escritura): la app no puede borrar nada en ninguna tabla
+OK    A09  tablas de solo anexar: la app no puede actualizar versiones, aprobaciones ni auditoria
+OK    A10  conexion reutilizada: el contexto muere con la transaccion (SET LOCAL)
+OK    A11  contexto falsificado: usuario sin membresia, o miembro de otra empresa, no ve ni escribe
+OK    A12  usuario en dos empresas: cada contexto muestra solo la suya, nunca la union
+OK    A13  membresia desactivada o empresa inactiva: sin acceso
+OK    A14  UUID invalido en el contexto: error, no acceso
+OK    A15  no existe bandera que abra el aislamiento: app.is_superadmin no concede nada
+OK    A16  la app no ve sesiones, cuentas ni verificaciones, ni columnas de usuarios fuera de las concedidas
+OK    A17  usuarios visibles para la app: el propio y los miembros de la empresa activa
+OK    A18  ajustes de empresa: editable solo settings/timezone de la propia; estado y nombre no
+OK    A19  auditoria: la app anexa solo la de su empresa; no puede registrar acciones de plataforma
+OK    A20  vista del estado del lote respeta el aislamiento (security_invoker)
+OK    A21  la app no puede desactivar RLS ni cambiar politicas
+OK    A22  FORCE RLS: el dueno de las tablas, sin politica propia, no ve filas
+OK    A23  plataforma: lee contenido de todas las empresas pero no lo modifica; gestiona empresas; audita
+OK    A24  la libreria de autenticacion (marevix_auth) no accede a datos de contenido
+OK    A25  flujo completo con el rol de la app y cambio de usuario (editor -> aprobador -> editor -> aprobador)
+
+60/60 pruebas correctas

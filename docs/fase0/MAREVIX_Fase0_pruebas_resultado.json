@@ -1,0 +1,306 @@
+{
+  "total": 60,
+  "ok": 60,
+  "results": [
+    {
+      "id": "I01",
+      "desc": "lote: week_start debe ser lunes",
+      "ok": true
+    },
+    {
+      "id": "I02",
+      "desc": "lote: un solo lote por campana y semana",
+      "ok": true
+    },
+    {
+      "id": "I03",
+      "desc": "pieza diaria: fecha fuera de la semana del lote falla",
+      "ok": true
+    },
+    {
+      "id": "I04",
+      "desc": "pieza diaria: una sola por dia y lote",
+      "ok": true
+    },
+    {
+      "id": "I05",
+      "desc": "adaptacion: una por pieza y canal",
+      "ok": true
+    },
+    {
+      "id": "I06",
+      "desc": "adaptacion con client_id distinto al de su pieza falla (FK compuesta)",
+      "ok": true
+    },
+    {
+      "id": "I07",
+      "desc": "adaptacion con lote distinto al de su pieza falla",
+      "ok": true
+    },
+    {
+      "id": "I08",
+      "desc": "version con client_id distinto al de su adaptacion falla",
+      "ok": true
+    },
+    {
+      "id": "I09",
+      "desc": "current_version_id de OTRA adaptacion falla",
+      "ok": true
+    },
+    {
+      "id": "I10",
+      "desc": "version: autor USER exige created_by",
+      "ok": true
+    },
+    {
+      "id": "I11",
+      "desc": "solicitud ITEM sin version falla (con disparador y solo con CHECK)",
+      "ok": true
+    },
+    {
+      "id": "I12",
+      "desc": "AJUSTE 2: solicitud ITEM con version de OTRA adaptacion falla en ambas capas",
+      "ok": true
+    },
+    {
+      "id": "I13",
+      "desc": "AJUSTE 2: solicitud ITEM con version de OTRO cliente falla en ambas capas",
+      "ok": true
+    },
+    {
+      "id": "I14",
+      "desc": "AJUSTE 2: solicitud ITEM sobre version NO vigente falla",
+      "ok": true
+    },
+    {
+      "id": "I15",
+      "desc": "AJUSTE 2: solicitud ITEM sobre version vigente funciona y queda atada a ella",
+      "ok": true
+    },
+    {
+      "id": "I16",
+      "desc": "solicitud ITEM con lote distinto al de la adaptacion falla",
+      "ok": true
+    },
+    {
+      "id": "I17",
+      "desc": "solicitud BATCH con campos de ITEM falla; ITEM sin ellos falla",
+      "ok": true
+    },
+    {
+      "id": "I18",
+      "desc": "solicitud con observaciones en blanco falla",
+      "ok": true
+    },
+    {
+      "id": "I19",
+      "desc": "lote: objetivos solo para solicitudes BATCH, de ese lote y version vigente",
+      "ok": true
+    },
+    {
+      "id": "I20",
+      "desc": "membresia con rol de PLATAFORMA falla; asignacion de plataforma con rol de CLIENTE falla",
+      "ok": true
+    },
+    {
+      "id": "I21",
+      "desc": "maquina de estados: nace PENDING; saltos invalidos fallan",
+      "ok": true
+    },
+    {
+      "id": "I22",
+      "desc": "APPROVED exige aprobacion de la version actual",
+      "ok": true
+    },
+    {
+      "id": "I23",
+      "desc": "CHANGES_REQUESTED exige solicitud abierta sobre la version actual",
+      "ok": true
+    },
+    {
+      "id": "I24",
+      "desc": "D10: el autor de la version no puede aprobarla",
+      "ok": true
+    },
+    {
+      "id": "I25",
+      "desc": "aprobar una version que no es la actual falla",
+      "ok": true
+    },
+    {
+      "id": "I26",
+      "desc": "no se aprueba fuera de estados de revision",
+      "ok": true
+    },
+    {
+      "id": "I27",
+      "desc": "correccion: POST_CORRECTION_REVIEW exige version nueva",
+      "ok": true
+    },
+    {
+      "id": "I28",
+      "desc": "una aprobacion no se traslada: version nueva sobre APPROVED exige salir de APPROVED",
+      "ok": true
+    },
+    {
+      "id": "I29",
+      "desc": "versiones, aprobaciones y auditoria son inmutables (aun para el dueno)",
+      "ok": true
+    },
+    {
+      "id": "I30",
+      "desc": "AJUSTE 4: APPROVED y PUBLISHED son hechos distintos; el estado de revision no tiene PUBLISHED",
+      "ok": true
+    },
+    {
+      "id": "I31",
+      "desc": "AJUSTE 4: no se publica sin aprobacion ni una version distinta de la aprobada (dos capas)",
+      "ok": true
+    },
+    {
+      "id": "I32",
+      "desc": "no se publica una version aprobada que ya fue reemplazada",
+      "ok": true
+    },
+    {
+      "id": "I33",
+      "desc": "con publicacion activa, la version aprobada no vuelve a CHANGES_REQUESTED; sin ella, si",
+      "ok": true
+    },
+    {
+      "id": "I34",
+      "desc": "solicitud resuelta exige fecha de resolucion",
+      "ok": true
+    },
+    {
+      "id": "I35",
+      "desc": "estado del lote se deriva de las adaptaciones",
+      "ok": true
+    },
+    {
+      "id": "A01",
+      "desc": "roles de la aplicacion: ninguno superusuario ni BYPASSRLS",
+      "ok": true
+    },
+    {
+      "id": "A02",
+      "desc": "AJUSTE 1: toda tabla con client_id tiene RLS activa, FORCE y politicas de SELECT e INSERT",
+      "ok": true
+    },
+    {
+      "id": "A03",
+      "desc": "AJUSTE 1: ninguna tabla nueva queda fuera del inventario (lista cerrada de tablas sin client_id)",
+      "ok": true
+    },
+    {
+      "id": "A04",
+      "desc": "sin contexto de empresa, la app no ve ninguna fila de contenido (falla cerrada)",
+      "ok": true
+    },
+    {
+      "id": "A05",
+      "desc": "con empresa A: ve exactamente las filas de A y ninguna de B, en todas las tablas",
+      "ok": true
+    },
+    {
+      "id": "A06",
+      "desc": "AJUSTE 1 (escritura): INSERT con client_id de otra empresa es rechazado por RLS",
+      "ok": true
+    },
+    {
+      "id": "A07",
+      "desc": "AJUSTE 1 (escritura): UPDATE sobre filas de B no afecta nada; mover una fila propia a B falla",
+      "ok": true
+    },
+    {
+      "id": "A08",
+      "desc": "AJUSTE 1 (escritura): la app no puede borrar nada en ninguna tabla",
+      "ok": true
+    },
+    {
+      "id": "A09",
+      "desc": "tablas de solo anexar: la app no puede actualizar versiones, aprobaciones ni auditoria",
+      "ok": true
+    },
+    {
+      "id": "A10",
+      "desc": "conexion reutilizada: el contexto muere con la transaccion (SET LOCAL)",
+      "ok": true
+    },
+    {
+      "id": "A11",
+      "desc": "contexto falsificado: usuario sin membresia, o miembro de otra empresa, no ve ni escribe",
+      "ok": true
+    },
+    {
+      "id": "A12",
+      "desc": "usuario en dos empresas: cada contexto muestra solo la suya, nunca la union",
+      "ok": true
+    },
+    {
+      "id": "A13",
+      "desc": "membresia desactivada o empresa inactiva: sin acceso",
+      "ok": true
+    },
+    {
+      "id": "A14",
+      "desc": "UUID invalido en el contexto: error, no acceso",
+      "ok": true
+    },
+    {
+      "id": "A15",
+      "desc": "no existe bandera que abra el aislamiento: app.is_superadmin no concede nada",
+      "ok": true
+    },
+    {
+      "id": "A16",
+      "desc": "la app no ve sesiones, cuentas ni verificaciones, ni columnas de usuarios fuera de las concedidas",
+      "ok": true
+    },
+    {
+      "id": "A17",
+      "desc": "usuarios visibles para la app: el propio y los miembros de la empresa activa",
+      "ok": true
+    },
+    {
+      "id": "A18",
+      "desc": "ajustes de empresa: editable solo settings/timezone de la propia; estado y nombre no",
+      "ok": true
+    },
+    {
+      "id": "A19",
+      "desc": "auditoria: la app anexa solo la de su empresa; no puede registrar acciones de plataforma",
+      "ok": true
+    },
+    {
+      "id": "A20",
+      "desc": "vista del estado del lote respeta el aislamiento (security_invoker)",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "desc": "la app no puede desactivar RLS ni cambiar politicas",
+      "ok": true
+    },
+    {
+      "id": "A22",
+      "desc": "FORCE RLS: el dueno de las tablas, sin politica propia, no ve filas",
+      "ok": true
+    },
+    {
+      "id": "A23",
+      "desc": "plataforma: lee contenido de todas las empresas pero no lo modifica; gestiona empresas; audita",
+      "ok": true
+    },
+    {
+      "id": "A24",
+      "desc": "la libreria de autenticacion (marevix_auth) no accede a datos de contenido",
+      "ok": true
+    },
+    {
+      "id": "A25",
+      "desc": "flujo completo con el rol de la app y cambio de usuario (editor -> aprobador -> editor -> aprobador)",
+      "ok": true
+    }
+  ]
+}

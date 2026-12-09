@@ -1,0 +1,26 @@
+▶ Prisma 7 + RLS (informe v2, 3.4)
+  ✔ P1 el contexto fijado con set_config es visible para las consultas del cliente de transaccion (160.602094ms)
+  ✔ P2 60 peticiones paralelas de dos empresas: cada una ve solo lo suyo, con conexiones reutilizadas (437.044016ms)
+  ✔ P3 tras confirmar o revertir, la siguiente consulta sin envoltorio devuelve cero filas (32.674603ms)
+  ✔ P4 un error dentro de la transaccion revierte los cambios y no deja contexto (77.316004ms)
+  ✔ P5 anidamiento: mismo contexto se une (y revierte junto); otro contexto se rechaza; SAVEPOINT funciona (49.305277ms)
+  ✔ P6 conexion con el rol restringido; arranque rechazado con roles con privilegios (131.603575ms)
+  ﹣ P7 pooler en modo transaccion: NO EJECUTADA (no hay PgBouncer disponible en el entorno de la etapa 1) (0.374393ms) # PgBouncer no disponible; condicion "si se usa pooler" del informe
+✔ Prisma 7 + RLS (informe v2, 3.4) (1184.319606ms)
+▶ Aislamiento con roles de login reales (lo que PGlite no podia probar)
+  ✔ la app, conectada como marevix_app, no puede asumir otro rol ni alterar RLS ni crear objetos (38.986162ms)
+  ✔ D16: la plataforma lee contenido de todas las empresas y no lo escribe; no puede asumir otros roles (51.667508ms)
+  ✔ marevix_auth no accede a contenido; los cuatro roles no son superusuario ni BYPASSRLS (13.783385ms)
+✔ Aislamiento con roles de login reales (lo que PGlite no podia probar) (105.150195ms)
+▶ Migraciones (informe v2, 3.4 prueba 8 y riesgo P5)
+  ✔ la migracion es idempotente y detecta ediciones de una migracion ya aplicada (37.495932ms)
+  ✔ deriva Prisma/base: los modelos de Prisma coinciden con las columnas reales (lectura con el rol dueno de datos de prueba) (37.591404ms)
+✔ Migraciones (informe v2, 3.4 prueba 8 y riesgo P5) (75.445439ms)
+ℹ tests 12
+ℹ suites 3
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 1761.505813
