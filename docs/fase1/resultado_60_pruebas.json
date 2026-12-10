@@ -2,7 +2,8 @@
   "postgres": "17.12",
   "migrations": [
     "0001_schema_v2.sql",
-    "0002_membership_hardening.sql"
+    "0002_membership_hardening.sql",
+    "0003_platform_policy_hardening.sql"
   ],
   "total": 60,
   "ok": 60,

@@ -253,7 +253,7 @@ describe('Migraciones (informe v2, 3.4 prueba 8 y riesgo P5)', () => {
   test('la migracion es idempotente y detecta ediciones de una migracion ya aplicada', async () => {
     assert.deepEqual(await migrate(DB), [], 'sin pendientes tras aplicar');
     const rows = (await admin.query('SELECT name, checksum FROM meta.schema_migrations ORDER BY name')).rows;
-    assert.deepEqual(rows.map((r) => r.name), ['0001_schema_v2.sql', '0002_membership_hardening.sql']);
+    assert.deepEqual(rows.map((r) => r.name), ['0001_schema_v2.sql', '0002_membership_hardening.sql', '0003_platform_policy_hardening.sql']);
     await admin.query(`UPDATE meta.schema_migrations SET checksum='x' WHERE name='0001_schema_v2.sql'`);
     await rejects(() => migrate(DB), /fue modificada/, 'checksum distinto');
     await admin.query(`UPDATE meta.schema_migrations SET checksum=$1 WHERE name='0001_schema_v2.sql'`, [rows[0].checksum]);

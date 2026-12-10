@@ -7,8 +7,14 @@
   "workspaces": ["apps/*", "packages/*"],
   "scripts": {
     "typecheck": "npm run typecheck --workspaces --if-present",
+    "setup:web-env": "npm run setup:env -w @marevix/web",
+    "dev:access": "npm run dev:access -w @marevix/web --",
+    "dev": "npm run dev -w @marevix/web",
+    "build": "npm run build -w @marevix/web",
+    "start": "npm run start -w @marevix/web",
     "db:bootstrap": "npm run bootstrap -w @marevix/db",
     "db:migrate": "npm run migrate -w @marevix/db",
+    "db:superadmin": "npm run superadmin -w @marevix/db --",
     "db:pull": "npm run pull -w @marevix/db",
     "db:generate": "npm run generate -w @marevix/db",
     "test:db": "npm run test -w @marevix/db"

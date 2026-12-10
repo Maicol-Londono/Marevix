@@ -1,53 +1,114 @@
-▶ Solo conexiones locales
-  ✔ assertLocalHost acepta 127.0.0.1, localhost y ::1 y rechaza el resto (1.12299ms)
-  ✔ connectionConfig rechaza PGHOST no local para todos los roles (0.506405ms)
-  ✔ prisma.config.ts rechaza PGHOST no local al cargarse (845.393649ms)
-  ✔ ningun script ni modulo crea conexiones pg sin pasar por connectionConfig (1.154861ms)
-✔ Solo conexiones locales (852.648047ms)
-▶ NO autorizado: la app ordinaria no puede escalar privilegios en membresias
-  ✔ un viewer no puede crear membresias (ni para un usuario existente ni como admin propio) (19.150493ms)
-  ✔ ni siquiera un client_admin puede crear membresias directamente (queda para la invitacion, etapa 4) (19.594926ms)
-  ✔ nadie con marevix_app puede cambiar role_id: el viewer no se sube a admin; el admin tampoco reasigna roles (23.117731ms)
-  ✔ viewer y editor no pueden desactivar a nadie (0 filas afectadas) (34.269548ms)
-  ✔ un client_admin no puede desactivarse a si mismo, ni reactivar, ni dejar status ACTIVE, ni tocar otra empresa (28.064725ms)
-  ✔ la app no puede tocar platform_assignments (ni siquiera para darse de alta como superadmin) (17.785472ms)
-✔ NO autorizado: la app ordinaria no puede escalar privilegios en membresias (460.302992ms)
-▶ Autorizado: la capacidad administrativa se conserva
-  ✔ un client_admin activo desactiva la membresia de otro usuario de su empresa (ACTIVE a INACTIVE), que pierde el acceso (28.254037ms)
-  ✔ un admin desactivado pierde la facultad de administrar (21.362209ms)
-  ✔ plataforma: crea membresias, cambia roles y reactiva (la via autorizada, hasta que exista la invitacion) (19.676716ms)
-  ✔ el aislamiento de lectura de empresas no cambio: cada miembro ve solo su empresa (20.894753ms)
-✔ Autorizado: la capacidad administrativa se conserva (90.937655ms)
-▶ El cliente Prisma crudo y la entrada de plataforma estan acotados
-  ✔ el detector funciona (casos sinteticos) (1.940238ms)
-  ✔ ningun archivo de apps/ ni packages/ viola la regla (10.978296ms)
-  ✔ @marevix/db solo expone dos entradas y su indice ordinario no exporta el cliente crudo (0.772162ms)
-✔ El cliente Prisma crudo y la entrada de plataforma estan acotados (15.68081ms)
-✔ con la propuesta: el superadmin real conserva lectura global y gestion; el usuario sin asignacion no ve ni gestiona nada (486.085419ms)
-✔ con la propuesta: un superadmin con cuenta global inactiva pierde la lectura (29.076736ms)
-▶ Prisma 7 + RLS (informe v2, 3.4)
-  ✔ P1 el contexto fijado con set_config es visible para las consultas del cliente de transaccion (166.269633ms)
-  ✔ P2 60 peticiones paralelas de dos empresas: cada una ve solo lo suyo, con conexiones reutilizadas (427.512985ms)
-  ✔ P3 tras confirmar o revertir, la siguiente consulta sin envoltorio devuelve cero filas (32.646468ms)
-  ✔ P4 un error dentro de la transaccion revierte los cambios y no deja contexto (78.293126ms)
-  ✔ P5 anidamiento: mismo contexto se une (y revierte junto); otro contexto se rechaza; SAVEPOINT funciona (54.043112ms)
-  ✔ P6 conexion con el rol restringido; arranque rechazado con roles con privilegios (121.153007ms)
-  ﹣ P7 pooler en modo transaccion: NO APLICABLE al entorno actual (sin pooler decidido) (0.255738ms) # NO APLICABLE al entorno actual: no se ha decidido usar pooler ni se instalo PgBouncer. No se afirma compatibilidad.
-✔ Prisma 7 + RLS (informe v2, 3.4) (1150.003335ms)
-▶ Aislamiento con roles de login reales (lo que PGlite no podia probar)
-  ✔ la app, conectada como marevix_app, no puede asumir otro rol ni alterar RLS ni crear objetos (31.769765ms)
-  ✔ D16: la plataforma lee contenido de todas las empresas y no lo escribe; no puede asumir otros roles (73.794683ms)
-  ✔ marevix_auth no accede a contenido; los cuatro roles no son superusuario ni BYPASSRLS (13.747375ms)
-✔ Aislamiento con roles de login reales (lo que PGlite no podia probar) (119.995737ms)
-▶ Migraciones (informe v2, 3.4 prueba 8 y riesgo P5)
-  ✔ la migracion es idempotente y detecta ediciones de una migracion ya aplicada (38.870176ms)
-  ✔ deriva Prisma/base: los modelos de Prisma coinciden con las columnas reales (lectura con el rol dueno de datos de prueba) (31.766327ms)
-✔ Migraciones (informe v2, 3.4 prueba 8 y riesgo P5) (70.953797ms)
-ℹ tests 31
-ℹ suites 7
-ℹ pass 30
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 1
-ℹ todo 0
-ℹ duration_ms 2782.264079
+# Subtest: Solo conexiones locales
+    ok 1 - assertLocalHost acepta 127.0.0.1, localhost y ::1 y rechaza el resto
+    ok 2 - connectionConfig rechaza PGHOST no local para todos los roles
+    ok 3 - prisma.config.ts rechaza PGHOST no local al cargarse
+    ok 4 - ningun script ni modulo crea conexiones pg sin pasar por connectionConfig
+ok 1 - Solo conexiones locales
+# Subtest: NO autorizado: la app ordinaria no puede escalar privilegios en membresias
+    ok 1 - un viewer no puede crear membresias (ni para un usuario existente ni como admin propio)
+    ok 2 - ni siquiera un client_admin puede crear membresias directamente (queda para la invitacion, etapa 4)
+    ok 3 - nadie con marevix_app puede cambiar role_id: el viewer no se sube a admin; el admin tampoco reasigna roles
+    ok 4 - viewer y editor no pueden desactivar a nadie (0 filas afectadas)
+    ok 5 - un client_admin no puede desactivarse a si mismo, ni reactivar, ni dejar status ACTIVE, ni tocar otra empresa
+    ok 6 - la app no puede tocar platform_assignments (ni siquiera para darse de alta como superadmin)
+ok 2 - NO autorizado: la app ordinaria no puede escalar privilegios en membresias
+# Subtest: Autorizado: la capacidad administrativa se conserva
+    ok 1 - un client_admin activo desactiva la membresia de otro usuario de su empresa (ACTIVE a INACTIVE), que pierde el acceso
+    ok 2 - un admin desactivado pierde la facultad de administrar
+    ok 3 - plataforma: crea membresias, cambia roles y reactiva (la via autorizada, hasta que exista la invitacion)
+    ok 4 - el aislamiento de lectura de empresas no cambio: cada miembro ve solo su empresa
+ok 3 - Autorizado: la capacidad administrativa se conserva
+# Subtest: El cliente Prisma crudo y la entrada de plataforma estan acotados
+    ok 1 - el detector funciona (casos sinteticos)
+    ok 2 - ningun archivo de apps/ ni packages/ viola la regla
+    ok 3 - @marevix/db solo expone dos entradas y su indice ordinario no exporta el cliente crudo
+ok 4 - El cliente Prisma crudo y la entrada de plataforma estan acotados
+# Subtest: T1 superadmin activo autorizado
+    ok 1 - lee todo el contenido global y gestiona empresas, membresias, estado de usuarios y auditoria
+ok 5 - T1 superadmin activo autorizado
+# Subtest: T2 quien no es superadmin activo no obtiene acceso global (SQL efectivo)
+    ok 1 - usuario sin asignacion
+    ok 2 - usuario con rol ordinario (viewer, miembro)
+    ok 3 - superadmin con cuenta inactiva
+    ok 4 - uuid inexistente
+    ok 5 - sin contexto
+    ok 6 - user_id vacio
+ok 6 - T2 quien no es superadmin activo no obtiene acceso global (SQL efectivo)
+# Subtest: T3 asignaciones: sin autoasignacion, sin modificacion, sin enumeracion
+    ok 1 - marevix_platform no puede insertar, actualizar ni borrar en platform_assignments (ni siquiera como superadmin)
+    ok 2 - la autoasignacion fallida no concede acceso en la misma sesion
+    ok 3 - marevix_app, marevix_auth y marevix_owner tampoco pueden escribir asignaciones
+    ok 4 - no hay enumeracion: cada declarado ve a lo sumo su propia fila
+ok 7 - T3 asignaciones: sin autoasignacion, sin modificacion, sin enumeracion
+# Subtest: T4 lectura restringida de auth.users
+    ok 1 - sin asignacion: solo la propia fila; sin contexto: ninguna
+    ok 2 - con asignacion de plataforma ve la lista completa
+    ok 3 - RESIDUAL documentado: un superadmin con cuenta inactiva conserva la asignacion y ve la lista de usuarios (no el contenido)
+    ok 4 - la plataforma solo puede actualizar la columna status
+ok 8 - T4 lectura restringida de auth.users
+# Subtest: T5 contexto falsificado
+    ok 1 - sin conocer un uuid de superadmin no hay forma de descubrirlo con la credencial de plataforma
+    ok 2 - RESIDUAL documentado: quien tenga la credencial y conozca el uuid de un superadmin ACTIVO puede declararlo
+    ok 3 - declarar el uuid de un superadmin INACTIVO tampoco sirve
+ok 9 - T5 contexto falsificado
+# Subtest: T6 recursion y errores de permiso
+    ok 1 - todas las tablas y la vista se leen sin error para superadmin, no superadmin y sin contexto
+ok 10 - T6 recursion y errores de permiso
+# Subtest: T7 privilegios de la funcion auxiliar
+    ok 1 - SECURITY INVOKER, search_path fijo, dueno marevix_owner y EXECUTE solo para owner y platform
+    ok 2 - marevix_app no puede ejecutarla
+    ok 3 - la plataforma no puede crear objetos que sombreen tablas o funciones (sin CREATE ni TEMP)
+ok 11 - T7 privilegios de la funcion auxiliar
+# (node:117) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: T8 permisos de los cuatro roles
+    ok 1 - atributos: sin superusuario, sin BYPASSRLS, sin herencia ni membresias entre ellos
+    ok 2 - privilegios de tabla: matriz esperada sobre platform_assignments, auth.users y contenido
+    ok 3 - no hay politicas para PUBLIC y todas las de plataforma estan condicionadas (ninguna USING true salvo ninguna)
+    ok 4 - marevix_app sigue aislada: sin contexto no ve nada y las asignaciones solo la propia
+ok 12 - T8 permisos de los cuatro roles
+# Subtest: T9 bootstrap explicito del primer superadmin y revocacion sin desactivar la cuenta
+    ok 1 - el operador (administrador local) asigna superadmin; la asignacion queda auditada y es idempotente
+    ok 2 - revocar elimina el acceso sin tocar el estado de la cuenta
+    ok 3 - no se asigna a cuentas inactivas ni a usuarios inexistentes
+    ok 4 - marevix_owner NO puede dar de alta superadmins (FORCE RLS): el bootstrap exige el administrador local
+ok 13 - T9 bootstrap explicito del primer superadmin y revocacion sin desactivar la cuenta
+# Subtest: Prisma 7 + RLS (informe v2, 3.4)
+    ok 1 - P1 el contexto fijado con set_config es visible para las consultas del cliente de transaccion
+    ok 2 - P2 60 peticiones paralelas de dos empresas: cada una ve solo lo suyo, con conexiones reutilizadas
+    ok 3 - P3 tras confirmar o revertir, la siguiente consulta sin envoltorio devuelve cero filas
+    ok 4 - P4 un error dentro de la transaccion revierte los cambios y no deja contexto
+    ok 5 - P5 anidamiento: mismo contexto se une (y revierte junto); otro contexto se rechaza; SAVEPOINT funciona
+    ok 6 - P6 conexion con el rol restringido; arranque rechazado con roles con privilegios
+    ok 7 - P7 pooler en modo transaccion: NO APLICABLE al entorno actual (sin pooler decidido) # SKIP NO APLICABLE al entorno actual: no se ha decidido usar pooler ni se instalo PgBouncer. No se afirma compatibilidad.
+ok 14 - Prisma 7 + RLS (informe v2, 3.4)
+# Subtest: Aislamiento con roles de login reales (lo que PGlite no podia probar)
+    ok 1 - la app, conectada como marevix_app, no puede asumir otro rol ni alterar RLS ni crear objetos
+    ok 2 - D16: la plataforma lee contenido de todas las empresas y no lo escribe; no puede asumir otros roles
+    ok 3 - marevix_auth no accede a contenido; los cuatro roles no son superusuario ni BYPASSRLS
+ok 15 - Aislamiento con roles de login reales (lo que PGlite no podia probar)
+# Subtest: Migraciones (informe v2, 3.4 prueba 8 y riesgo P5)
+    ok 1 - la migracion es idempotente y detecta ediciones de una migracion ya aplicada
+    ok 2 - deriva Prisma/base: los modelos de Prisma coinciden con las columnas reales (lectura con el rol dueno de datos de prueba)
+ok 16 - Migraciones (informe v2, 3.4 prueba 8 y riesgo P5)
+# Subtest: El proceso web no toca credenciales ni roles privilegiados
+    ok 1 - apps/web/src no menciona ninguno
+    ok 2 - la web solo usa roles marevix_app (createAppDb) y marevix_auth (Better Auth)
+ok 17 - El proceso web no toca credenciales ni roles privilegiados
+# Subtest: Autenticacion minima
+    ok 1 - registro publico deshabilitado, sin proveedores sociales ni verificacion de correo
+    ok 2 - no existe pagina ni accion de registro
+    ok 3 - la empresa activa no se toma de cookies, cabeceras ni parametros
+ok 18 - Autenticacion minima
+# Subtest: Entorno de la web
+    ok 1 - setup-env.mjs copia solo las variables permitidas
+    ok 2 - los datos de demostracion no tocan la base de datos
+ok 19 - Entorno de la web
+# tests 66
+# suites 19
+# pass 65
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 3625.173469

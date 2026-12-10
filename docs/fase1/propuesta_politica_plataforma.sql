@@ -1,3 +1,5 @@
+-- *** SUPERADA: esta propuesta se implemento, con ajustes, en packages/db/migrations/0003_platform_policy_hardening.sql
+-- *** (ver docs/fase1/cierre_plataforma_0003.md). Se conserva solo como registro historico; NO se aplica.
 -- PROPUESTA (NO APLICADA): exigir tambien en SQL una asignacion vigente de superadministrador.
 -- No esta en packages/db/migrations: no se ejecuta con db:migrate. Requiere aprobacion porque cambia el esquema aprobado.
 -- Viabilidad demostrada en una base desechable por packages/db/tests/platform_policy_proposal.test.ts.

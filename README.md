@@ -3,13 +3,14 @@
 Plataforma multiempresa para generar, revisar y aprobar contenido de redes sociales creado con IA.
 ECOLIA es el primer cliente; la arquitectura admite otras empresas. Proyecto nuevo, sin codigo heredado.
 
-Estado: **Fase 1 cerrada con cierre de seguridad** (estructura, base local, migraciones 0001 y 0002, pruebas). No hay funciones de negocio todavia.
+Estado: **Fase 1 cerrada con cierre de seguridad** (estructura, base local, migraciones 0001 a 0003, pruebas) y una **primera interfaz ejecutable** (login con Better Auth sin registro publico, dashboard, campanas, contenido, aprobaciones y configuracion; con datos de demostracion identificados). No hay funciones de negocio todavia: no se genera contenido con IA ni se aprueba ni se publica nada.
+Puesta en marcha en Windows: `docs/SETUP_WINDOWS.md`. Cierre de la politica de plataforma: `docs/fase1/cierre_plataforma_0003.md`.
 Informes: `docs/fase1/informe_fase1.md` y `docs/fase1/cierre_seguridad.md`. Documentos de diseno: `docs/fase0/`.
 
 ## Estructura
 
 ```
-apps/web          aplicacion Next.js (placeholder; llega en la etapa 2)
+apps/web          aplicacion Next.js 16 + Better Auth (primera interfaz; datos de demostracion en src/demo)
 packages/core     servicios de dominio: tenancy, RBAC, auditoria (placeholder; etapa 3)
 packages/ui       componentes de interfaz (placeholder)
 packages/db       acceso a datos: migraciones SQL, Prisma 7 (transporte), pruebas

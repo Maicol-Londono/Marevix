@@ -50,3 +50,16 @@ export async function runInContext<T>(
 export function withTenant<T>(prisma: PrismaClient, ctx: TenantContext, fn: (tx: Tx) => Promise<T>): Promise<T> {
   return runInContext(prisma, uuid(ctx.clientId, 'clientId'), uuid(ctx.userId, 'userId'), fn);
 }
+
+export interface UserContext {
+  readonly userId: string;
+}
+
+/**
+ * Transaccion SIN empresa activa, solo con el usuario fijado. Sirve unicamente para resolver, en el servidor, a que empresas
+ * pertenece el usuario (RLS deja ver sus propias membresias y las empresas donde es miembro). No concede acceso a contenido:
+ * sin empresa activa las politicas de contenido fallan cerradas. El usuario sale de la sesion validada, nunca del navegador.
+ */
+export function withUser<T>(prisma: PrismaClient, ctx: UserContext, fn: (tx: Tx) => Promise<T>): Promise<T> {
+  return runInContext(prisma, '', uuid(ctx.userId, 'userId'), fn);
+}

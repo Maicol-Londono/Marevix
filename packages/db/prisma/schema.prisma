@@ -5,8 +5,10 @@
 // lista de hosts permitidos); el resto de modelos se agregara por introspeccion o a mano en etapas siguientes.
 
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated"
+  provider            = "prisma-client"
+  output              = "../src/generated"
+  // El cliente generado importa sus propios archivos con extension .ts: asi lo resuelven tsx, tsc y Next.js (Turbopack).
+  importFileExtension = "ts"
 }
 
 datasource db {
