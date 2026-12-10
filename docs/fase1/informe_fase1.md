@@ -1,5 +1,7 @@
 # Marevix, Fase 1, etapa 1: informe de cierre
 
+> Actualizacion 2026-12-10: el hallazgo del rol de plataforma y el riesgo de membresias se trataron en `docs/fase1/cierre_seguridad.md`. Este informe se conserva tal como se entrego el 2026-12-09.
+
 Fecha: 2026-12-09. Alcance autorizado: estructura del repositorio, TypeScript estricto, base local aislada, migraciones locales y pruebas de Prisma/RLS. No se desarrollaron funciones de negocio.
 
 ## 1. Resultado

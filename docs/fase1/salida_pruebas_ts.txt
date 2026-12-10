@@ -1,0 +1,53 @@
+▶ Solo conexiones locales
+  ✔ assertLocalHost acepta 127.0.0.1, localhost y ::1 y rechaza el resto (1.12299ms)
+  ✔ connectionConfig rechaza PGHOST no local para todos los roles (0.506405ms)
+  ✔ prisma.config.ts rechaza PGHOST no local al cargarse (845.393649ms)
+  ✔ ningun script ni modulo crea conexiones pg sin pasar por connectionConfig (1.154861ms)
+✔ Solo conexiones locales (852.648047ms)
+▶ NO autorizado: la app ordinaria no puede escalar privilegios en membresias
+  ✔ un viewer no puede crear membresias (ni para un usuario existente ni como admin propio) (19.150493ms)
+  ✔ ni siquiera un client_admin puede crear membresias directamente (queda para la invitacion, etapa 4) (19.594926ms)
+  ✔ nadie con marevix_app puede cambiar role_id: el viewer no se sube a admin; el admin tampoco reasigna roles (23.117731ms)
+  ✔ viewer y editor no pueden desactivar a nadie (0 filas afectadas) (34.269548ms)
+  ✔ un client_admin no puede desactivarse a si mismo, ni reactivar, ni dejar status ACTIVE, ni tocar otra empresa (28.064725ms)
+  ✔ la app no puede tocar platform_assignments (ni siquiera para darse de alta como superadmin) (17.785472ms)
+✔ NO autorizado: la app ordinaria no puede escalar privilegios en membresias (460.302992ms)
+▶ Autorizado: la capacidad administrativa se conserva
+  ✔ un client_admin activo desactiva la membresia de otro usuario de su empresa (ACTIVE a INACTIVE), que pierde el acceso (28.254037ms)
+  ✔ un admin desactivado pierde la facultad de administrar (21.362209ms)
+  ✔ plataforma: crea membresias, cambia roles y reactiva (la via autorizada, hasta que exista la invitacion) (19.676716ms)
+  ✔ el aislamiento de lectura de empresas no cambio: cada miembro ve solo su empresa (20.894753ms)
+✔ Autorizado: la capacidad administrativa se conserva (90.937655ms)
+▶ El cliente Prisma crudo y la entrada de plataforma estan acotados
+  ✔ el detector funciona (casos sinteticos) (1.940238ms)
+  ✔ ningun archivo de apps/ ni packages/ viola la regla (10.978296ms)
+  ✔ @marevix/db solo expone dos entradas y su indice ordinario no exporta el cliente crudo (0.772162ms)
+✔ El cliente Prisma crudo y la entrada de plataforma estan acotados (15.68081ms)
+✔ con la propuesta: el superadmin real conserva lectura global y gestion; el usuario sin asignacion no ve ni gestiona nada (486.085419ms)
+✔ con la propuesta: un superadmin con cuenta global inactiva pierde la lectura (29.076736ms)
+▶ Prisma 7 + RLS (informe v2, 3.4)
+  ✔ P1 el contexto fijado con set_config es visible para las consultas del cliente de transaccion (166.269633ms)
+  ✔ P2 60 peticiones paralelas de dos empresas: cada una ve solo lo suyo, con conexiones reutilizadas (427.512985ms)
+  ✔ P3 tras confirmar o revertir, la siguiente consulta sin envoltorio devuelve cero filas (32.646468ms)
+  ✔ P4 un error dentro de la transaccion revierte los cambios y no deja contexto (78.293126ms)
+  ✔ P5 anidamiento: mismo contexto se une (y revierte junto); otro contexto se rechaza; SAVEPOINT funciona (54.043112ms)
+  ✔ P6 conexion con el rol restringido; arranque rechazado con roles con privilegios (121.153007ms)
+  ﹣ P7 pooler en modo transaccion: NO APLICABLE al entorno actual (sin pooler decidido) (0.255738ms) # NO APLICABLE al entorno actual: no se ha decidido usar pooler ni se instalo PgBouncer. No se afirma compatibilidad.
+✔ Prisma 7 + RLS (informe v2, 3.4) (1150.003335ms)
+▶ Aislamiento con roles de login reales (lo que PGlite no podia probar)
+  ✔ la app, conectada como marevix_app, no puede asumir otro rol ni alterar RLS ni crear objetos (31.769765ms)
+  ✔ D16: la plataforma lee contenido de todas las empresas y no lo escribe; no puede asumir otros roles (73.794683ms)
+  ✔ marevix_auth no accede a contenido; los cuatro roles no son superusuario ni BYPASSRLS (13.747375ms)
+✔ Aislamiento con roles de login reales (lo que PGlite no podia probar) (119.995737ms)
+▶ Migraciones (informe v2, 3.4 prueba 8 y riesgo P5)
+  ✔ la migracion es idempotente y detecta ediciones de una migracion ya aplicada (38.870176ms)
+  ✔ deriva Prisma/base: los modelos de Prisma coinciden con las columnas reales (lectura con el rol dueno de datos de prueba) (31.766327ms)
+✔ Migraciones (informe v2, 3.4 prueba 8 y riesgo P5) (70.953797ms)
+ℹ tests 31
+ℹ suites 7
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 2782.264079

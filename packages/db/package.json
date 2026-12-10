@@ -23,5 +23,9 @@
     "@types/pg": "8.20.0",
     "prisma": "7.10.1",
     "tsx": "4.23.15"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./platform": "./src/platform.ts"
   }
 }

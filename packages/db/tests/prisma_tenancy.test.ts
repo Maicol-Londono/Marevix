@@ -9,10 +9,10 @@ import { PrismaClient as RawPrismaClient } from '../src/generated/client.ts';
 import { connectionConfig, loadLocalEnv, type MarevixRole } from '../src/env.ts';
 import { dropDatabase, ensureDatabase, ensureRoles } from '../scripts/bootstrap.ts';
 import { migrate } from '../scripts/migrate.ts';
-import {
-  assertSafeRole, createPrisma, TenantContextConflictError, UnsafeDatabaseRoleError, withPlatform, withTenant,
-  type PrismaClient,
-} from '../src/index.ts';
+import { createPrisma, type PrismaClient } from '../src/client.ts';
+import { assertSafeRole, UnsafeDatabaseRoleError } from '../src/guard.ts';
+import { TenantContextConflictError, withTenant } from '../src/tenant.ts';
+import { NotPlatformAdminError, withPlatform } from '../src/platform.ts';
 
 loadLocalEnv();
 const DB = `marevix_test_prisma_${Date.now()}`;
@@ -190,7 +190,7 @@ describe('Prisma 7 + RLS (informe v2, 3.4)', () => {
     await assert.rejects(() => assertSafeRole(raw(adminCfg) as unknown as PrismaClient), UnsafeDatabaseRoleError);
   });
 
-  test('P7 pooler en modo transaccion: NO EJECUTADA (no hay PgBouncer disponible en el entorno de la etapa 1)', { skip: 'PgBouncer no disponible; condicion "si se usa pooler" del informe' }, () => {});
+  test('P7 pooler en modo transaccion: NO APLICABLE al entorno actual (sin pooler decidido)', { skip: 'NO APLICABLE al entorno actual: no se ha decidido usar pooler ni se instalo PgBouncer. No se afirma compatibilidad.' }, () => {});
 });
 
 describe('Aislamiento con roles de login reales (lo que PGlite no podia probar)', () => {
@@ -220,12 +220,20 @@ describe('Aislamiento con roles de login reales (lo que PGlite no podia probar)'
     assert.equal(n, 6, 'lectura global de contenido');
     await rejects(() => withPlatform(prisma, { userId: ID.U_SUPER }, (tx) => tx.campaign.create({ data: { clientId: ID.CA, name: 'X' } })),
       /permission denied|row-level security/i, 'sin escritura de contenido');
-    // OBSERVACION (no es un defecto del esquema aprobado): las politicas de marevix_platform son USING (true); el limite es
-    // el ROL de base de datos, no app.user_id. Un user_id sin asignacion de plataforma lee igual si la conexion usa ese rol.
-    // La verificacion de platform_assignments debe hacerse en el servicio ANTES de abrir una conexion de plataforma (etapa 3),
-    // o endurecerse en SQL (requiere aprobacion). Se documenta el comportamiento real para que no se asuma lo contrario.
-    assert.equal(await withPlatform(prisma, { userId: ID.U_NONE }, (tx) => tx.campaign.count()), 6,
-      'documentado: el rol de plataforma no consulta platform_assignments');
+    // Cierre de seguridad: la capa privilegiada exige una asignacion vigente ANTES de ejecutar nada del llamador.
+    let ran = false;
+    await assert.rejects(() => withPlatform(prisma, { userId: ID.U_NONE }, async () => { ran = true; }), NotPlatformAdminError);
+    assert.equal(ran, false, 'el callback no se ejecuta sin autorizacion');
+    await assert.rejects(() => withPlatform(prisma, { userId: ID.U_A }, (tx) => tx.campaign.count()), NotPlatformAdminError,
+      'un client_admin de empresa no es superadministrador');
+    await admin.query(`UPDATE auth.users SET status='INACTIVE' WHERE id='${ID.U_SUPER}'`);
+    try {
+      await assert.rejects(() => withPlatform(prisma, { userId: ID.U_SUPER }, (tx) => tx.campaign.count()), NotPlatformAdminError,
+        'superadmin con cuenta global inactiva: acceso revocado');
+    } finally { await admin.query(`UPDATE auth.users SET status='ACTIVE' WHERE id='${ID.U_SUPER}'`); }
+    assert.equal(await withPlatform(prisma, { userId: ID.U_SUPER }, (tx) => tx.campaign.count()), 6, 'reactivado: vuelve el acceso');
+    // Limite que SIGUE vigente (riesgo residual, ver docs/fase1/cierre_seguridad.md): una conexion directa con las credenciales
+    // de marevix_platform, sin pasar por withPlatform, lee igual (politicas USING (true)). Se mitiga separando credenciales.
     const c = await loginClient('platform');
     for (const sql of ['SET ROLE marevix_app', 'SET ROLE marevix_owner', 'SET SESSION AUTHORIZATION marevix_app']) {
       await rejects(() => c.query(sql), /permission denied|must be/i, sql);
@@ -244,8 +252,8 @@ describe('Aislamiento con roles de login reales (lo que PGlite no podia probar)'
 describe('Migraciones (informe v2, 3.4 prueba 8 y riesgo P5)', () => {
   test('la migracion es idempotente y detecta ediciones de una migracion ya aplicada', async () => {
     assert.deepEqual(await migrate(DB), [], 'sin pendientes tras aplicar');
-    const rows = (await admin.query('SELECT name, checksum FROM meta.schema_migrations')).rows;
-    assert.deepEqual(rows.map((r) => r.name), ['0001_schema_v2.sql']);
+    const rows = (await admin.query('SELECT name, checksum FROM meta.schema_migrations ORDER BY name')).rows;
+    assert.deepEqual(rows.map((r) => r.name), ['0001_schema_v2.sql', '0002_membership_hardening.sql']);
     await admin.query(`UPDATE meta.schema_migrations SET checksum='x' WHERE name='0001_schema_v2.sql'`);
     await rejects(() => migrate(DB), /fue modificada/, 'checksum distinto');
     await admin.query(`UPDATE meta.schema_migrations SET checksum=$1 WHERE name='0001_schema_v2.sql'`, [rows[0].checksum]);

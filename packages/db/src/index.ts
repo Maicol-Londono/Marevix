@@ -1,3 +1,5 @@
-export { createPrisma, type ClientOptions, type PrismaClient } from './client.ts';
-export { withTenant, withPlatform, TenantContextConflictError, type Tx, type TenantContext, type PlatformContext } from './tenant.ts';
-export { assertSafeRole, UnsafeDatabaseRoleError } from './guard.ts';
+// Entrada ordinaria de @marevix/db. No exporta el cliente Prisma ni createPrisma a proposito.
+// La entrada privilegiada de plataforma es @marevix/db/platform (ver platform.ts).
+export { createAppDb, type AppDb } from './app-db.ts';
+export { TenantContextConflictError, type Tx, type TenantContext } from './tenant.ts';
+export { UnsafeDatabaseRoleError } from './guard.ts';

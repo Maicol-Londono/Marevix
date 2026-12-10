@@ -337,7 +337,8 @@ await test('A02', 'AJUSTE 1: toda tabla con client_id tiene RLS activa, FORCE y 
     if (!c.r || !c.f) throw new Error(`${t}: RLS ${c.r} FORCE ${c.f}`);
     const pol = await q(`SELECT cmd FROM pg_policies WHERE schemaname=$1 AND tablename=$2 AND 'marevix_app' = ANY(roles::text[])`, [s, n]);
     const cmds = pol.map((p) => p.cmd);
-    if (!cmds.includes('SELECT') || (!cmds.includes('INSERT') && !['clients', 'platform_assignments', 'auth.users'].includes(t))) throw new Error(`${t}: politicas ${cmds}`);
+    // Cierre de seguridad (migracion 0002): memberships ya no tiene politica ni privilegio INSERT para la app.
+    if (!cmds.includes('SELECT') || (!cmds.includes('INSERT') && !['clients', 'platform_assignments', 'auth.users', 'memberships'].includes(t))) throw new Error(`${t}: politicas ${cmds}`);
   }
 });
 await test('A03', 'AJUSTE 1: ninguna tabla nueva queda fuera del inventario (lista cerrada de tablas sin client_id)', async () => {
@@ -367,7 +368,8 @@ await test('A06', 'AJUSTE 1 (escritura): INSERT con client_id de otra empresa es
       `INSERT INTO campaigns(client_id,name) VALUES ('${ID.CB}','x')`,
       `INSERT INTO audit_logs(client_id,action,entity_type) VALUES ('${ID.CB}','x','x')`,
       `INSERT INTO memberships(user_id,client_id,role_id) VALUES ('${ID.U_OUT}','${ID.CB}','${ID.R_VIEWER}')`]) {
-      await db.exec('SAVEPOINT s'); await expectError(() => db.exec(sql), /row-level security/); await db.exec('ROLLBACK TO s');
+      // memberships: tras la migracion 0002 la app ni siquiera tiene el privilegio INSERT (permission denied; antes RLS)
+      await db.exec('SAVEPOINT s'); await expectError(() => db.exec(sql), /row-level security|permission denied/); await db.exec('ROLLBACK TO s');
     }
   });
 });
