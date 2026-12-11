@@ -38,7 +38,7 @@ before(async () => {
   await ensureRoles(); await ensureDatabase(DB); await migrate(DB);
   admin = new pg.Client(connectionConfig('admin', DB)); await admin.connect(); open.push(admin);
   await admin.query(`
-    INSERT INTO roles(id,key,name,scope) VALUES ('${ID.R_SUPER}','superadmin','Superadministrador','PLATFORM'),
+    DELETE FROM roles; INSERT INTO roles(id,key,name,scope) VALUES ('${ID.R_SUPER}','superadmin','Superadministrador','PLATFORM'),
       ('${ID.R_CADMIN}','client_admin','Administrador de cliente','CLIENT'),('${ID.R_EDITOR}','editor','Editor','CLIENT'),
       ('${ID.R_VIEWER}','viewer','Visualizador','CLIENT');
     INSERT INTO clients(id,slug,trade_name,legal_name) VALUES ('${ID.CA}','a','A','A'),('${ID.CB}','b','B','B');

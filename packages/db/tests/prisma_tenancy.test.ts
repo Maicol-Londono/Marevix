@@ -42,7 +42,7 @@ before(async () => {
   admin = track(new pg.Client(connectionConfig('admin', DB)));
   await admin.connect();
   await admin.query(`
-    INSERT INTO roles(id,key,name,scope) VALUES ('${ID.R_SUPER}','superadmin','Superadministrador','PLATFORM'),
+    DELETE FROM roles; INSERT INTO roles(id,key,name,scope) VALUES ('${ID.R_SUPER}','superadmin','Superadministrador','PLATFORM'),
       ('${ID.R_CADMIN}','client_admin','Administrador de cliente','CLIENT');
     INSERT INTO clients(id,slug,trade_name,legal_name) VALUES ('${ID.CA}','a','Empresa A','A (ficticia)'),('${ID.CB}','b','Empresa B','B (ficticia)');
     INSERT INTO auth.users(id,email,name) VALUES ('${ID.U_A}','a@ejemplo.test','Admin A'),('${ID.U_B}','b@ejemplo.test','Admin B'),
@@ -253,7 +253,7 @@ describe('Migraciones (informe v2, 3.4 prueba 8 y riesgo P5)', () => {
   test('la migracion es idempotente y detecta ediciones de una migracion ya aplicada', async () => {
     assert.deepEqual(await migrate(DB), [], 'sin pendientes tras aplicar');
     const rows = (await admin.query('SELECT name, checksum FROM meta.schema_migrations ORDER BY name')).rows;
-    assert.deepEqual(rows.map((r) => r.name), ['0001_schema_v2.sql', '0002_membership_hardening.sql', '0003_platform_policy_hardening.sql']);
+    assert.deepEqual(rows.map((r) => r.name), ['0001_schema_v2.sql', '0002_membership_hardening.sql', '0003_platform_policy_hardening.sql', '0004_mvp_roles_campaign_brief.sql']);
     await admin.query(`UPDATE meta.schema_migrations SET checksum='x' WHERE name='0001_schema_v2.sql'`);
     await rejects(() => migrate(DB), /fue modificada/, 'checksum distinto');
     await admin.query(`UPDATE meta.schema_migrations SET checksum=$1 WHERE name='0001_schema_v2.sql'`, [rows[0].checksum]);

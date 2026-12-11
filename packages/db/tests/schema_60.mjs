@@ -89,7 +89,7 @@ const asPlatform = (user, fn) => inTx({ role: 'marevix_platform', client: '', us
 // (roles, base y esquema ya creados arriba por bootstrap + migrate; se siembran los datos de prueba)
 
 await db.exec(`
-INSERT INTO roles(id,key,name,scope) VALUES
+DELETE FROM roles; INSERT INTO roles(id,key,name,scope) VALUES
  ('${ID.R_SUPER}','superadmin','Superadministrador','PLATFORM'),
  ('${ID.R_CADMIN}','client_admin','Administrador de cliente','CLIENT'),
  ('${ID.R_EDITOR}','editor','Editor','CLIENT'),
@@ -523,6 +523,30 @@ await test('A25', 'flujo completo con el rol de la app y cambio de usuario (edit
     eq(r.ap, '1'); eq(r.pub, '0', 'aprobado y programado, no publicado'); eq(r.s, 'APPROVED');
   }, true);
   eq(await asApp(ID.CB, ID.U_ADMIN_B, () => count(`SELECT count(*) n FROM channel_adaptations WHERE id='${a}'`)), 0, 'B no ve el flujo de A');
+});
+
+// ---------------------------------------------------------------- roles de empresa en SQL (migracion 0004)
+await test('A26', 'roles en SQL: el editor crea campanas con brief; el aprobador no puede crearlas', async () => {
+  const c = u(7100);
+  await asApp(ID.CA, ID.U_EDITOR_A, async () => {
+    await db.exec(`INSERT INTO campaigns(id,client_id,name,created_by,brief) VALUES ('${c}','${ID.CA}','Con brief','${ID.U_EDITOR_A}','{"cantidadPublicaciones":3}')`);
+  }, true);
+  await asApp(ID.CA, ID.U_APPROVER_A, async () => {
+    await expectError(() => db.exec(`INSERT INTO campaigns(client_id,name) VALUES ('${ID.CA}','No deberia')`), /row-level security/);
+    eq(await count(`SELECT count(*) n FROM campaigns WHERE id='${c}'`), 1, 'el aprobador si la ve');
+  }, true);
+});
+await test('A27', 'roles en SQL: el editor no aprueba ni pide cambios; nadie crea versiones AI con la app ordinaria ni a nombre de otro', async () => {
+  const E = ID.U_EDITOR_A, P = ID.U_APPROVER_A;
+  await asApp(ID.CA, E, async () => {
+    await expectError(() => db.exec(`INSERT INTO approvals(client_id,adaptation_id,version_id,approved_by) VALUES ('${ID.CA}','${ID.AD_A_IG}','${ID.V_A_IG1}','${E}')`), /row-level security|autor/); // el editor es autor de V_A_IG1: el trigger puede responder antes que RLS; en ambos casos se rechaza
+    await expectError(() => db.exec(`INSERT INTO adaptation_versions(client_id,adaptation_id,version_no,created_by_kind,copy_text) VALUES ('${ID.CA}','${ID.AD_A_IG}',99,'AI','texto de IA falso')`), /row-level security/);
+    await expectError(() => db.exec(`INSERT INTO adaptation_versions(client_id,adaptation_id,version_no,created_by,created_by_kind,copy_text) VALUES ('${ID.CA}','${ID.AD_A_IG}',98,'${P}','USER','a nombre de otro')`), /row-level security/);
+  }, true);
+  await asApp(ID.CA, P, async () => {
+    await expectError(() => db.exec(`INSERT INTO adaptation_versions(client_id,adaptation_id,version_no,created_by,created_by_kind,copy_text) VALUES ('${ID.CA}','${ID.AD_A_IG}',97,'${P}','USER','el aprobador no edita')`), /row-level security/);
+    await expectError(() => db.exec(`INSERT INTO audit_logs(client_id,actor_user_id,action,entity_type) VALUES ('${ID.CA}','${E}','falsa','campaign')`), /row-level security/);
+  }, true);
 });
 
 // ---------------------------------------------------------------- informe

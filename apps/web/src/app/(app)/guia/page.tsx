@@ -29,7 +29,7 @@ export default async function GuidePage() {
             <h2>¿Qué es MAREVIX?</h2>
             <p>MAREVIX es una plataforma para planificar, revisar y aprobar contenido de redes sociales. Cada empresa trabaja en su propio espacio: solo ve sus campañas, su contenido y sus usuarios, nunca los de otra empresa.</p>
             <p>El flujo previsto es: se planifica una <b>campaña</b> por semanas, cada día tiene una <b>pieza</b> (la idea), la pieza se escribe como <b>adaptación</b> para cada canal, una persona la <b>revisa</b> y, si está bien, la <b>aprueba</b>.</p>
-            <p>Hoy la aplicación es una primera versión: muestra el recorrido completo con datos de ejemplo y lee de la base de datos real solo la información de su empresa y de su cuenta.</p>
+            <p>Hoy la aplicación es una primera versión: muestra el recorrido completo con datos de ejemplo, pero las campañas ya son reales: se crean y se leen de la base de datos de su empresa.</p>
           </section>
 
           <section className="card" id="conceptos">
@@ -80,6 +80,7 @@ export default async function GuidePage() {
             <h2>Qué es real y qué es ejemplo</h2>
             <ul>
               <li>Las pantallas con el aviso amarillo <b>"Datos de demostración"</b> muestran información de ejemplo guardada en el código. No sale de la base de datos y nada de lo que haga se guarda.</li>
+              <li>Las <b>campañas</b> (lista, creación y detalle) son reales y se guardan en la base de datos. Contenido, Aprobaciones y los indicadores del Dashboard siguen siendo de ejemplo hasta que se construya la generación.</li>
               <li>Los recuadros con la etiqueta <span className="pill-real">PostgreSQL</span> son lecturas reales de la base de datos, limitadas a su empresa.</li>
               <li>La inteligencia artificial todavía no genera contenido y no hay publicación en redes sociales.</li>
             </ul>
@@ -116,7 +117,7 @@ export default async function GuidePage() {
             <h3>¿Por qué no veo datos de otra empresa?</h3>
             <p>Es intencional: la base de datos aísla a cada empresa, y la empresa activa se decide en el servidor.</p>
             <h3>¿Por qué los números del Dashboard no coinciden con "Base de datos real"?</h3>
-            <p>Los indicadores son de ejemplo; el recuadro real cuenta lo que existe en la base, que aún está vacía de campañas.</p>
+            <p>Los indicadores son de ejemplo; el recuadro real cuenta lo que existe en la base (por ejemplo, las campañas que usted ha creado).</p>
             <h3>Hice clic en "Aprobar" y no pasó nada.</h3>
             <p>Es esperado: el botón está deshabilitado porque la función todavía no está implementada.</p>
             <h3>No veo el texto de ayuda del "?"</h3>

@@ -197,3 +197,9 @@ body { overflow-wrap: break-word; }
 .pw-toggle:hover { color: var(--ink); background: var(--surface-2); }
 .pw-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 0; }
 .pw-toggle[aria-pressed="true"] { color: var(--brand-text); }
+
+/* Formularios de campana */
+.form textarea, .form select { font: inherit; padding: .65rem .8rem; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 9px; }
+.form textarea:focus, .form select:focus { outline: 2px solid var(--focus); border-color: var(--brand); }
+.form-wide { max-width: 760px; } .form fieldset { display: grid; gap: 1rem; border: 1px solid var(--line); } .form legend { font-weight: 700; padding: 0 .4rem; }
+.form-error ul { margin: 0; padding-left: 1.1rem; } .checks { display: flex; gap: 1.2rem; flex-wrap: wrap; } .form label.check { display: inline-flex; flex-direction: row; align-items: center; gap: .4rem; font-weight: 500; }

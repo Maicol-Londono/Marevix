@@ -64,22 +64,27 @@ export const HELP = {
   campanas: {
     title: 'Campañas',
     what: 'Lista de las campañas de la empresa. Cada campaña se organiza en semanas de lunes a domingo.',
-    how: 'Haga clic en el nombre de una campaña para ver sus semanas. "Nueva campaña" aún no está disponible. Los datos son de ejemplo.',
+    how: 'Son campañas reales guardadas en la base de datos. Haga clic en el nombre para ver su brief. "Nueva campaña" aparece solo si su rol es administrador o editor.',
   },
   'campanas.tabla': {
     title: 'Tabla de campañas',
-    what: 'Una fila por campaña con su objetivo, estado y avance.',
-    how: 'Los botones de arriba filtran por estado (también se llega filtrado desde el Dashboard). Estado: Borrador, Activa o Cerrada. Semanas: cuántas tiene planificadas. Piezas: ideas diarias creadas. Adaptaciones aprobadas: "X de Y" adaptaciones con versión aprobada.',
+    what: 'Una fila por campaña real de la empresa, con su objetivo, estado, periodo y cuántas publicaciones se pidieron en el brief.',
+    how: 'Los botones de arriba filtran por estado: Borrador, Activa o Cerrada. Una campaña nueva nace en Borrador.',
+  },
+  'campanas.nueva': {
+    title: 'Nueva campaña',
+    what: 'Formulario para crear una campaña real y registrar el brief con el que luego se pedirá la generación de contenido.',
+    how: 'Complete nombre, objetivo, servicio, público, canales, idioma y cantidad (1 a 12). Al guardar, la campaña queda en Borrador. Crear una campaña no genera nada con IA.',
+  },
+  'campanas.brief': {
+    title: 'Brief de generación',
+    what: 'Los datos que se enviarán al generador de contenido: servicio, público, canales, idioma y cantidad de publicaciones.',
+    how: 'Es de solo lectura. Aún no hay botón para solicitar la generación: llega en el siguiente bloque.',
   },
   'campanas.detalle': {
     title: 'Detalle de campaña',
-    what: 'Las semanas de una campaña y, para cada día, la pieza prevista y sus adaptaciones por canal.',
-    how: 'Cada etiqueta de canal muestra el estado de revisión; al hacer clic abre esa adaptación. "Agregar semana" aún no está disponible.',
-  },
-  'campanas.semana': {
-    title: 'Semana de la campaña',
-    what: 'Siete días de lunes a domingo. Los días con pieza muestran su título y un acceso por canal.',
-    how: '"Sin pieza" indica que ese día no hay contenido planificado.',
+    what: 'Los datos de una campaña real y su brief de generación.',
+    how: 'Muestra los datos reales de la campaña y su brief. Las piezas generadas aparecerán aquí cuando exista la generación.',
   },
 
   // ---- Contenido
@@ -173,7 +178,7 @@ export type HelpId = keyof typeof HELP;
 /** Vistas en el orden en que aparecen en la Guia: ruta, nombre, ayuda de la vista y de sus tarjetas. */
 export const GUIDE_VIEWS: { href: string; label: string; page: HelpId; cards: HelpId[] }[] = [
   { href: '/', label: 'Dashboard', page: 'dashboard', cards: ['dashboard.campanas-activas', 'dashboard.por-revisar', 'dashboard.aprobadas', 'dashboard.correcciones', 'dashboard.estado', 'dashboard.semana', 'dashboard.cola', 'dashboard.real'] },
-  { href: '/campanas', label: 'Campañas', page: 'campanas', cards: ['campanas.tabla', 'campanas.detalle', 'campanas.semana'] },
+  { href: '/campanas', label: 'Campañas', page: 'campanas', cards: ['campanas.tabla', 'campanas.nueva', 'campanas.detalle', 'campanas.brief'] },
   { href: '/contenido', label: 'Contenido', page: 'contenido', cards: ['contenido.piezas', 'contenido.adaptaciones', 'contenido.detalle', 'contenido.detalle.pieza', 'contenido.detalle.revision', 'contenido.detalle.versiones'] },
   { href: '/aprobaciones', label: 'Aprobaciones', page: 'aprobaciones', cards: ['aprobaciones.pendientes', 'aprobaciones.historial'] },
   { href: '/configuracion', label: 'Configuración', page: 'configuracion', cards: ['configuracion.empresa', 'configuracion.cuenta', 'configuracion.pendiente'] },
