@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { CardHead } from '@/components/help';
 import { DemoBanner, PageHeader, PendingButton, ReviewBadge } from '@/components/ui';
 import { adaptations, itemById } from '@/demo/data';
 import { requireCompany } from '@/server/session';
@@ -9,10 +10,10 @@ export default async function ApprovalsPage() {
   const done = adaptations.filter((a) => a.status === 'APPROVED');
   return (
     <>
-      <PageHeader title="Aprobaciones" subtitle="La aprobación es una decisión humana sobre una versión exacta de una adaptación." />
+      <PageHeader title="Aprobaciones" help="aprobaciones" subtitle="La aprobación es una decisión humana sobre una versión exacta de una adaptación." />
       <DemoBanner what="La cola y el historial son de ejemplo. Ninguna decisión se registra." />
       <section className="card">
-        <h2>Pendientes de decisión <span className="count">{queue.length}</span></h2>
+        <CardHead title="Pendientes de decisión" help="aprobaciones.pendientes"><span className="count">{queue.length}</span></CardHead>
         <ul className="list">
           {queue.map((a) => (
             <li key={a.id}>
@@ -23,7 +24,7 @@ export default async function ApprovalsPage() {
         </ul>
       </section>
       <section className="card">
-        <h2>Historial de aprobaciones (ejemplo) <span className="count">{done.length}</span></h2>
+        <CardHead title="Historial de aprobaciones (ejemplo)" help="aprobaciones.historial"><span className="count">{done.length}</span></CardHead>
         <ul className="list">
           {done.map((a) => (
             <li key={a.id}><div><Link href={`/contenido/${a.id}`}>{itemById(a.itemId)?.title}</Link> · {a.channel} · aprobada v{a.approvedVersion}</div><span className="muted small">{a.approvedBy}</span></li>

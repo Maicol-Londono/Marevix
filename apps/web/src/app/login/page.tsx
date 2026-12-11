@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import { Brand, BrandMark } from '@/components/brand';
+import { Brand, BrandLogo } from '@/components/brand';
 import { getViewer } from '@/server/session';
 import { LoginForm } from './form';
 
@@ -10,8 +10,7 @@ export default async function LoginPage() {
   return (
     <main className="login">
       <section className="login-hero">
-        <BrandMark size={44} />
-        <h1>MAREVIX</h1>
+        <h1 className="hero-title"><BrandLogo /></h1>
         <p>Genere, revise y apruebe el contenido de sus redes sociales en un solo lugar, con trazabilidad por empresa.</p>
         <ul>
           <li>Una pieza conceptual por día, adaptada a cada canal</li>

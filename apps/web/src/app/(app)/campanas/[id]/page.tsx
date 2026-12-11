@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { CardHead } from '@/components/help';
 import { CampaignBadge, DemoBanner, PageHeader, PendingButton, ReviewBadge } from '@/components/ui';
 import { adaptationsOf, campaignById, DAYS, formatDay, itemsOf, weekRange } from '@/demo/data';
 import { requireCompany } from '@/server/session';
@@ -13,7 +14,7 @@ export default async function CampaignDetailPage({ params }: { params: Promise<{
   return (
     <>
       <p className="crumb"><Link href="/campanas">← Campañas</Link></p>
-      <PageHeader title={c.name} subtitle={c.objective}>
+      <PageHeader title={c.name} subtitle={c.objective} help="campanas.detalle">
         <CampaignBadge status={c.status} />
         <PendingButton>Agregar semana</PendingButton>
       </PageHeader>
@@ -22,7 +23,7 @@ export default async function CampaignDetailPage({ params }: { params: Promise<{
       {c.weeks.length === 0 ? <div className="card empty">Esta campaña todavía no tiene semanas planificadas.</div> : null}
       {c.weeks.map((w) => (
         <section key={w} className="card">
-          <h2>Semana {weekRange(w)}</h2>
+          <CardHead title={`Semana ${weekRange(w)}`} help="campanas.semana" />
           <div className="week week-lg">
             {DAYS.map((d, idx) => {
               const it = its.find((i) => i.weekStart === w && i.day === idx);

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { CardHead } from '@/components/help';
 import { DemoBanner, PageHeader, PendingButton, ReviewBadge } from '@/components/ui';
 import { adaptationById, campaignById, itemById } from '@/demo/data';
 import { requireCompany } from '@/server/session';
@@ -15,22 +16,22 @@ export default async function AdaptationPage({ params }: { params: Promise<{ id:
   return (
     <>
       <p className="crumb"><Link href="/contenido">← Contenido</Link></p>
-      <PageHeader title={`${item?.title ?? 'Pieza'} · ${a.channel}`} subtitle={campaign?.name ?? ''}>
+      <PageHeader title={`${item?.title ?? 'Pieza'} · ${a.channel}`} subtitle={campaign?.name ?? ''} help="contenido.detalle">
         <ReviewBadge status={a.status} />
       </PageHeader>
       <DemoBanner what="Esta adaptación y sus versiones son de ejemplo." />
 
       <div className="grid-2 wide-left">
         <section className="card">
-          <h2>Pieza conceptual</h2>
+          <CardHead title="Pieza conceptual y versión actual" help="contenido.detalle.pieza" />
           <p>{item?.concept}</p>
-          <h2>Versión actual (v{a.currentVersion})</h2>
+          <h3 className="subhead">Versión actual (v{a.currentVersion})</h3>
           <blockquote>{a.versions.find((v) => v.no === a.currentVersion)?.copy}</blockquote>
           <div className="media-ph" aria-label="Espacio para la imagen de la adaptación">Imagen de la adaptación: pendiente</div>
         </section>
 
         <aside className="card">
-          <h2>Revisión y aprobación</h2>
+          <CardHead title="Revisión y aprobación" help="contenido.detalle.revision" />
           <p className="muted small">Aprobar y publicar son cosas distintas: una adaptación aprobada todavía no está publicada. El autor de una versión no puede aprobarla.</p>
           <div className="actions">
             <PendingButton tone="primary">Aprobar esta versión</PendingButton>
@@ -43,7 +44,7 @@ export default async function AdaptationPage({ params }: { params: Promise<{ id:
       </div>
 
       <section className="card">
-        <h2>Versiones</h2>
+        <CardHead title="Versiones" help="contenido.detalle.versiones" />
         <ol className="timeline">
           {[...a.versions].reverse().map((v) => (
             <li key={v.no} className={v.no === a.currentVersion ? 'current' : ''}>

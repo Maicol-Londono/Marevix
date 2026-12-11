@@ -1,11 +1,11 @@
+import Image from 'next/image';
+
 export function BrandMark({ size = 28 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="8" fill="#4338ca" />
-      <path d="M7 23V9l9 9 9-9v14" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
+  return <Image src="/brand/icono.png" width={size} height={size} alt="" aria-hidden="true" priority className="brand-mark" />;
 }
 export function Brand() {
-  return <span className="brand"><BrandMark /> <span className="brand-name">MAREVIX</span></span>;
+  return <span className="brand"><BrandMark size={34} /> <span className="brand-name">MAREVIX</span></span>;
+}
+export function BrandLogo() {
+  return <Image src="/brand/logo.png" width={760} height={405} alt="MAREVIX: contenido con dirección" priority className="hero-logo" />;
 }

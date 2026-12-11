@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { DemoBanner, PageHeader, StackedBar, StatCard, ReviewBadge } from '@/components/ui';
-import { adaptations, campaigns, DAYS, itemById, items, REVIEW_LABEL, statusCounts, weekRange } from '@/demo/data';
+import { CardHead } from '@/components/help';
+import { adaptations, campaigns, contentHref, DAYS, itemById, items, REVIEW_CORRECTIONS, REVIEW_LABEL, REVIEW_PENDING, statusCounts, weekRange } from '@/demo/data';
 import { requireCompany } from '@/server/session';
 import { dbReady } from '@/server/db';
 
@@ -20,29 +21,29 @@ export default async function DashboardPage() {
 
   return (
     <>
-      <PageHeader title="Dashboard" subtitle={`Resumen de ${company.name}`} />
+      <PageHeader title="Dashboard" help="dashboard" subtitle={`Resumen de ${company.name}`} />
       <DemoBanner what="Los indicadores, la semana y la cola de revisión son de ejemplo." />
 
       <section className="grid-4">
-        <StatCard label="Campañas activas" value={activeCampaigns} hint="de ejemplo" />
-        <StatCard label="Adaptaciones por revisar" value={counts.PENDING_REVIEW + counts.POST_CORRECTION_REVIEW} hint="de ejemplo" tone="accent-amber" />
-        <StatCard label="Aprobadas" value={counts.APPROVED} hint="aprobado no significa publicado" tone="accent-green" />
-        <StatCard label="Con correcciones" value={counts.CHANGES_REQUESTED + counts.IN_CORRECTION} hint="de ejemplo" tone="accent-red" />
+        <StatCard label="Campañas activas" help="dashboard.campanas-activas" href="/campanas?estado=ACTIVE" value={activeCampaigns} hint="de ejemplo" />
+        <StatCard label="Adaptaciones por revisar" help="dashboard.por-revisar" href={contentHref(REVIEW_PENDING)} value={counts.PENDING_REVIEW + counts.POST_CORRECTION_REVIEW} hint="de ejemplo" tone="accent-amber" />
+        <StatCard label="Aprobadas" help="dashboard.aprobadas" href={contentHref(['APPROVED'])} value={counts.APPROVED} hint="aprobado no significa publicado" tone="accent-green" />
+        <StatCard label="Con correcciones" help="dashboard.correcciones" href={contentHref(REVIEW_CORRECTIONS)} value={counts.CHANGES_REQUESTED + counts.IN_CORRECTION} hint="de ejemplo" tone="accent-red" />
       </section>
 
       <section className="grid-2">
         <div className="card">
-          <h2>Estado de las adaptaciones</h2>
+          <CardHead title="Estado de las adaptaciones" help="dashboard.estado" />
           <StackedBar parts={[
-            { label: REVIEW_LABEL.PENDING_REVIEW, value: counts.PENDING_REVIEW, className: 'seg-amber' },
-            { label: REVIEW_LABEL.APPROVED, value: counts.APPROVED, className: 'seg-green' },
-            { label: REVIEW_LABEL.CHANGES_REQUESTED, value: counts.CHANGES_REQUESTED, className: 'seg-red' },
-            { label: REVIEW_LABEL.IN_CORRECTION, value: counts.IN_CORRECTION, className: 'seg-orange' },
-            { label: REVIEW_LABEL.POST_CORRECTION_REVIEW, value: counts.POST_CORRECTION_REVIEW, className: 'seg-blue' },
+            { label: REVIEW_LABEL.PENDING_REVIEW, value: counts.PENDING_REVIEW, className: 'seg-amber', href: contentHref(['PENDING_REVIEW']) },
+            { label: REVIEW_LABEL.APPROVED, value: counts.APPROVED, className: 'seg-green', href: contentHref(['APPROVED']) },
+            { label: REVIEW_LABEL.CHANGES_REQUESTED, value: counts.CHANGES_REQUESTED, className: 'seg-red', href: contentHref(['CHANGES_REQUESTED']) },
+            { label: REVIEW_LABEL.IN_CORRECTION, value: counts.IN_CORRECTION, className: 'seg-orange', href: contentHref(['IN_CORRECTION']) },
+            { label: REVIEW_LABEL.POST_CORRECTION_REVIEW, value: counts.POST_CORRECTION_REVIEW, className: 'seg-blue', href: contentHref(['POST_CORRECTION_REVIEW']) },
           ]} />
         </div>
         <div className="card">
-          <h2>Semana {weekRange(week)}</h2>
+          <CardHead title={`Semana ${weekRange(week)}`} help="dashboard.semana" />
           <div className="week">
             {DAYS.map((d, idx) => {
               const it = weekItems.find((i) => i.day === idx);
@@ -59,7 +60,7 @@ export default async function DashboardPage() {
 
       <section className="grid-2">
         <div className="card">
-          <h2>Cola de revisión</h2>
+          <CardHead title="Cola de revisión" help="dashboard.cola" />
           <ul className="list">
             {pending.map((a) => (
               <li key={a.id}>
@@ -71,7 +72,7 @@ export default async function DashboardPage() {
           <Link href="/aprobaciones" className="link-more">Ver aprobaciones →</Link>
         </div>
         <div className="card real">
-          <h2>Base de datos real <span className="pill-real">PostgreSQL</span></h2>
+          <CardHead title="Base de datos real" help="dashboard.real"><span className="pill-real">PostgreSQL</span></CardHead>
           <p className="muted small">Lectura real con aislamiento por empresa (RLS), usando solo el rol de aplicación.</p>
           <dl className="kv">
             <div><dt>Empresa activa</dt><dd>{company.name}</dd></div>

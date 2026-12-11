@@ -8,6 +8,7 @@ const ITEMS = [
   { href: '/contenido', label: 'Contenido', icon: 'M5 4h14v16H5zM8 9h8M8 13h8M8 17h5' },
   { href: '/aprobaciones', label: 'Aprobaciones', icon: 'M5 13l4 4L19 7' },
   { href: '/configuracion', label: 'Configuración', icon: 'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v3M12 19v3M2 12h3M19 12h3' },
+  { href: '/guia', label: 'Guía de usuario', icon: 'M5 4h10a4 4 0 014 4v12H9a4 4 0 01-4-4V4zM9 8h6M9 12h6' },
 ] as const;
 
 export function Nav() {

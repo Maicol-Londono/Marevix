@@ -1,4 +1,7 @@
 import type { ReactNode } from 'react';
+import Link from 'next/link';
+import { HelpTip } from '@/components/help';
+import type { HelpId } from '@/help/catalog';
 import { REVIEW_LABEL, CAMPAIGN_LABEL, type ReviewStatus, type CampaignStatus } from '@/demo/data';
 
 const REVIEW_TONE: Record<ReviewStatus, string> = {
@@ -32,21 +35,24 @@ export function PendingButton({ children, tone = 'default' }: { children: ReactN
   );
 }
 
-export function StatCard({ label, value, hint, tone }: { label: string; value: string | number; hint?: string; tone?: string }) {
+/** Con `href`, toda la tarjeta es un enlace a los registros que componen el número. */
+export function StatCard({ label, value, hint, tone, help, href }: { label: string; value: string | number; hint?: string; tone?: string; help?: HelpId; href?: string }) {
   return (
-    <div className={`card stat ${tone ?? ''}`}>
-      <div className="stat-label">{label}</div>
+    <div className={`card stat ${href ? 'stat-clickable ' : ''}${tone ?? ''}`}>
+      {help ? <div className="stat-help"><HelpTip id={help} /></div> : null}
+      <div className="stat-label">{href ? <Link href={href} className="stat-link" aria-label={`${label}: ${value}. Ver los registros`}>{label}</Link> : label}</div>
       <div className="stat-value">{value}</div>
       {hint ? <div className="stat-hint">{hint}</div> : null}
+      {href ? <div className="stat-go" aria-hidden="true">Ver registros →</div> : null}
     </div>
   );
 }
 
-export function PageHeader({ title, subtitle, children }: { title: string; subtitle?: string; children?: ReactNode }) {
+export function PageHeader({ title, subtitle, help, children }: { title: string; subtitle?: string; help?: HelpId; children?: ReactNode }) {
   return (
     <header className="page-header">
       <div>
-        <h1>{title}</h1>
+        <h1>{title}{help ? <HelpTip id={help} align="left" /> : null}</h1>
         {subtitle ? <p className="muted">{subtitle}</p> : null}
       </div>
       {children ? <div className="page-actions">{children}</div> : null}
@@ -54,7 +60,7 @@ export function PageHeader({ title, subtitle, children }: { title: string; subti
   );
 }
 
-export function StackedBar({ parts }: { parts: { label: string; value: number; className: string }[] }) {
+export function StackedBar({ parts }: { parts: { label: string; value: number; className: string; href?: string }[] }) {
   const total = parts.reduce((s, p) => s + p.value, 0) || 1;
   return (
     <div>
@@ -62,7 +68,7 @@ export function StackedBar({ parts }: { parts: { label: string; value: number; c
         {parts.filter((p) => p.value > 0).map((p) => <span key={p.label} className={p.className} style={{ width: `${(p.value / total) * 100}%` }} />)}
       </div>
       <ul className="legend">
-        {parts.map((p) => <li key={p.label}><i className={p.className} /> {p.label} <b>{p.value}</b></li>)}
+        {parts.map((p) => <li key={p.label}><i className={p.className} /> {p.href ? <Link href={p.href}>{p.label}</Link> : p.label} <b>{p.value}</b></li>)}
       </ul>
     </div>
   );

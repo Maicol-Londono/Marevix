@@ -74,3 +74,29 @@ export function weekRange(weekStart: string): string {
   const end = new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, (d ?? 1) + 6));
   return `${formatDay(weekStart)} – ${new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'short' }).format(end)}`;
 }
+
+/** Grupos de estados que el Dashboard enlaza como un solo filtro de Contenido. */
+export const REVIEW_PENDING: ReviewStatus[] = ['PENDING_REVIEW', 'POST_CORRECTION_REVIEW'];
+export const REVIEW_CORRECTIONS: ReviewStatus[] = ['CHANGES_REQUESTED', 'IN_CORRECTION'];
+
+/** Enlace a la lista de adaptaciones de Contenido filtrada por uno o varios estados (separados por coma). */
+export function contentHref(statuses: ReviewStatus[]): string {
+  return `/contenido?estado=${statuses.join(',')}#adaptaciones`;
+}
+
+/** Lee el parametro ?estado= (uno o varios estados separados por coma). Ignora valores desconocidos. */
+export function parseReviewFilter(raw?: string): ReviewStatus[] {
+  const valid = Object.keys(REVIEW_LABEL) as ReviewStatus[];
+  const out: ReviewStatus[] = [];
+  for (const part of (raw ?? '').split(',')) {
+    const s = valid.find((v) => v === part.trim());
+    if (s && !out.includes(s)) out.push(s);
+  }
+  return out;
+}
+export const sameSet = (a: string[], b: string[]) => a.length === b.length && a.every((x) => b.includes(x));
+
+/** Lee el parametro ?estado= de Campañas (un estado). */
+export function parseCampaignFilter(raw?: string): CampaignStatus | undefined {
+  return (Object.keys(CAMPAIGN_LABEL) as CampaignStatus[]).find((s) => s === raw);
+}

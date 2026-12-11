@@ -1,4 +1,5 @@
 import { PageHeader, PendingButton } from '@/components/ui';
+import { CardHead } from '@/components/help';
 import { dbReady } from '@/server/db';
 import { requireCompany } from '@/server/session';
 
@@ -11,10 +12,10 @@ export default async function SettingsPage() {
   });
   return (
     <>
-      <PageHeader title="Configuración" subtitle="Vista inicial de solo lectura. Aún no hay funciones administrativas." />
+      <PageHeader title="Configuración" help="configuracion" subtitle="Vista inicial de solo lectura. Aún no hay funciones administrativas." />
       <div className="grid-2">
         <section className="card real">
-          <h2>Empresa activa <span className="pill-real">PostgreSQL</span></h2>
+          <CardHead title="Empresa activa" help="configuracion.empresa"><span className="pill-real">PostgreSQL</span></CardHead>
           <dl className="kv">
             <div><dt>Nombre comercial</dt><dd>{info?.tradeName ?? company.name}</dd></div>
             <div><dt>Razón social</dt><dd>{info?.legalName ?? '—'}</dd></div>
@@ -24,7 +25,7 @@ export default async function SettingsPage() {
           </dl>
         </section>
         <section className="card real">
-          <h2>Su cuenta <span className="pill-real">PostgreSQL</span></h2>
+          <CardHead title="Su cuenta" help="configuracion.cuenta"><span className="pill-real">PostgreSQL</span></CardHead>
           <dl className="kv">
             <div><dt>Nombre</dt><dd>{viewer.name}</dd></div>
             <div><dt>Correo</dt><dd>{viewer.email}</dd></div>
@@ -33,7 +34,7 @@ export default async function SettingsPage() {
         </section>
       </div>
       <section className="card">
-        <h2>Pendiente de autorización</h2>
+        <CardHead title="Pendiente de autorización" help="configuracion.pendiente" />
         <p className="muted">Invitar usuarios, asignar roles, crear empresas y conectar canales sociales no están implementados y no se pueden hacer desde esta pantalla.</p>
         <div className="actions"><PendingButton>Invitar usuario</PendingButton><PendingButton>Conectar canal</PendingButton></div>
       </section>
