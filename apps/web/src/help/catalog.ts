@@ -74,7 +74,7 @@ export const HELP = {
   'campanas.nueva': {
     title: 'Nueva campaña',
     what: 'Formulario para crear una campaña real y registrar el brief con el que luego se pedirá la generación de contenido.',
-    how: 'Complete nombre, objetivo, servicio, público, canales, idioma y cantidad (1 a 12). Al guardar, la campaña queda en Borrador. Crear una campaña no genera nada con IA.',
+    how: 'Cada campo trae una descripción debajo del título y un ejemplo en gris. Complete nombre, objetivo, servicio, público, canales, idioma y cantidad (1 a 12). Al guardar, la campaña queda en Borrador. Crear una campaña no genera nada con IA.',
   },
   'campanas.brief': {
     title: 'Brief de generación',
